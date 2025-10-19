@@ -43,7 +43,8 @@ then
     echo "Creating a new stack: $stack"
     aws cloudformation create-stack --stack-name "$stack" \
         --capabilities CAPABILITY_NAMED_IAM CAPABILITY_AUTO_EXPAND \
-        --template-body file://"$stack_yml"
+        --template-body file://"$stack_yml" \
+        --parameters ParameterKey=StackName,ParameterValue="$STACK_NAME"
 
     # Wait for the stack creation to complete
     echo "Waiting for stack creation to complete: $stack"
@@ -54,7 +55,8 @@ else
     echo "Updating the stack: $stack"
     aws cloudformation update-stack --stack-name "$stack" \
         --capabilities CAPABILITY_NAMED_IAM CAPABILITY_AUTO_EXPAND \
-        --template-body file://"$stack_yml"
+        --template-body file://"$stack_yml" \
+        --parameters ParameterKey=StackName,ParameterValue="$STACK_NAME"
 
     # Wait for the stack update to complete
     echo "Waiting for stack update to complete: $stack"
